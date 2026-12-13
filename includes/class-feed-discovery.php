@@ -19,12 +19,12 @@ class Directorist_Listing_Import_Feed_Discovery {
         if ( empty( $source_url ) ) {
             return new WP_Error(
                 'dli_empty_source_url',
-                __( 'Paste a source page or RSS feed URL before adding a feed.', 'directorist-listing-import' )
+                __( 'Paste a source page or RSS feed URL before adding a feed.', 'directorist-listing-importer' )
             );
         }
 
         if ( self::is_valid_feed( $source_url ) ) {
-            return self::result( $source_url, $source_url, __( 'RSS feed detected.', 'directorist-listing-import' ) );
+            return self::result( $source_url, $source_url, __( 'RSS feed detected.', 'directorist-listing-importer' ) );
         }
 
         $known_feed = self::resolve_known_source( $source_url );
@@ -36,7 +36,7 @@ class Directorist_Listing_Import_Feed_Discovery {
             return self::result(
                 $source_url,
                 $known_feed,
-                __( 'A compatible RSS feed was found for this source URL.', 'directorist-listing-import' )
+                __( 'A compatible RSS feed was found for this source URL.', 'directorist-listing-importer' )
             );
         }
 
@@ -49,7 +49,7 @@ class Directorist_Listing_Import_Feed_Discovery {
             return self::result(
                 $source_url,
                 $discovered_feed,
-                __( 'A compatible RSS feed was found on this page.', 'directorist-listing-import' )
+                __( 'A compatible RSS feed was found on this page.', 'directorist-listing-importer' )
             );
         }
 
@@ -241,7 +241,7 @@ class Directorist_Listing_Import_Feed_Discovery {
             if ( 415 === $status ) {
                 return new WP_Error(
                     'dli_source_unsupported_media_type',
-                    __( 'The source URL redirects to a feed endpoint, but that endpoint returned HTTP 415 Unsupported Media Type. This usually means the publisher is not serving a usable RSS/Atom feed to your server. Try another official feed URL or contact the source site for an approved feed.', 'directorist-listing-import' )
+                    __( 'The source URL redirects to a feed endpoint, but that endpoint returned HTTP 415 Unsupported Media Type. This usually means the publisher is not serving a usable RSS/Atom feed to your server. Try another official feed URL or contact the source site for an approved feed.', 'directorist-listing-importer' )
                 );
             }
 
@@ -249,7 +249,7 @@ class Directorist_Listing_Import_Feed_Discovery {
                 'dli_source_unreachable',
                 sprintf(
                     /* translators: %d is an HTTP status code. */
-                    __( 'The source page could not be reached. It returned HTTP status %d.', 'directorist-listing-import' ),
+                    __( 'The source page could not be reached. It returned HTTP status %d.', 'directorist-listing-importer' ),
                     $status
                 )
             );
@@ -259,7 +259,7 @@ class Directorist_Listing_Import_Feed_Discovery {
         if ( empty( $html ) ) {
             return new WP_Error(
                 'dli_empty_source_page',
-                __( 'The source page loaded, but it did not return any readable content.', 'directorist-listing-import' )
+                __( 'The source page loaded, but it did not return any readable content.', 'directorist-listing-importer' )
             );
         }
 
@@ -308,13 +308,13 @@ class Directorist_Listing_Import_Feed_Discovery {
         if ( false !== strpos( $host, 'kijiji.' ) ) {
             return new WP_Error(
                 'dli_kijiji_no_feed',
-                __( 'This Kijiji page is a normal web page, not an RSS feed. For legal reasons, this plugin cannot scrape Kijiji pages automatically. Use an official Kijiji RSS feed, a source you have permission to import from, or Directorist CSV import for your own listings.', 'directorist-listing-import' )
+                __( 'This Kijiji page is a normal web page, not an RSS feed. For legal reasons, this plugin cannot scrape Kijiji pages automatically. Use an official Kijiji RSS feed, a source you have permission to import from, or Directorist CSV import for your own listings.', 'directorist-listing-importer' )
             );
         }
 
         return new WP_Error(
             'dli_no_feed_found',
-            __( 'No RSS or Atom feed was found for this page. This plugin imports only official feeds or sources you have permission to use; it will not scrape normal web pages automatically.', 'directorist-listing-import' )
+            __( 'No RSS or Atom feed was found for this page. This plugin imports only official feeds or sources you have permission to use; it will not scrape normal web pages automatically.', 'directorist-listing-importer' )
         );
     }
 

@@ -38,121 +38,121 @@ class Field_Mapping {
 	public function get_source_fields(): array {
 		return [
 			'name' => [
-				'label'       => __( 'Business Name', 'directorist-listing-import' ),
-				'description' => __( 'Google business display name.', 'directorist-listing-import' ),
+				'label'       => __( 'Business Name', 'directorist-listing-importer' ),
+				'description' => __( 'Google business display name.', 'directorist-listing-importer' ),
 			],
 			'place_id' => [
-				'label'       => __( 'Place ID', 'directorist-listing-import' ),
-				'description' => __( 'Unique Google Place identifier. Stored automatically in system meta as well.', 'directorist-listing-import' ),
+				'label'       => __( 'Place ID', 'directorist-listing-importer' ),
+				'description' => __( 'Unique Google Place identifier. Stored automatically in system meta as well.', 'directorist-listing-importer' ),
 			],
 			'formatted_address' => [
-				'label'       => __( 'Formatted Address', 'directorist-listing-import' ),
-				'description' => __( 'Full address string returned by Google.', 'directorist-listing-import' ),
+				'label'       => __( 'Formatted Address', 'directorist-listing-importer' ),
+				'description' => __( 'Full address string returned by Google.', 'directorist-listing-importer' ),
 			],
 			'short_formatted_address' => [
-				'label'       => __( 'Short Address', 'directorist-listing-import' ),
-				'description' => __( 'Short formatted address from Google Places.', 'directorist-listing-import' ),
+				'label'       => __( 'Short Address', 'directorist-listing-importer' ),
+				'description' => __( 'Short formatted address from Google Places.', 'directorist-listing-importer' ),
 			],
 			'lat' => [
-				'label'       => __( 'Latitude', 'directorist-listing-import' ),
-				'description' => __( 'Google latitude coordinate.', 'directorist-listing-import' ),
+				'label'       => __( 'Latitude', 'directorist-listing-importer' ),
+				'description' => __( 'Google latitude coordinate.', 'directorist-listing-importer' ),
 			],
 			'lng' => [
-				'label'       => __( 'Longitude', 'directorist-listing-import' ),
-				'description' => __( 'Google longitude coordinate.', 'directorist-listing-import' ),
+				'label'       => __( 'Longitude', 'directorist-listing-importer' ),
+				'description' => __( 'Google longitude coordinate.', 'directorist-listing-importer' ),
 			],
 			'phone' => [
-				'label'       => __( 'Phone', 'directorist-listing-import' ),
-				'description' => __( 'National-format phone number.', 'directorist-listing-import' ),
+				'label'       => __( 'Phone', 'directorist-listing-importer' ),
+				'description' => __( 'National-format phone number.', 'directorist-listing-importer' ),
 			],
 			'international_phone' => [
-				'label'       => __( 'International Phone', 'directorist-listing-import' ),
-				'description' => __( 'International-format phone number.', 'directorist-listing-import' ),
+				'label'       => __( 'International Phone', 'directorist-listing-importer' ),
+				'description' => __( 'International-format phone number.', 'directorist-listing-importer' ),
 			],
 			'website' => [
-				'label'       => __( 'Website', 'directorist-listing-import' ),
-				'description' => __( 'Business website URL.', 'directorist-listing-import' ),
+				'label'       => __( 'Website', 'directorist-listing-importer' ),
+				'description' => __( 'Business website URL.', 'directorist-listing-importer' ),
 			],
 			'google_maps_uri' => [
-				'label'       => __( 'Google Maps URL', 'directorist-listing-import' ),
-				'description' => __( 'Direct link to the Google Maps place page.', 'directorist-listing-import' ),
+				'label'       => __( 'Google Maps URL', 'directorist-listing-importer' ),
+				'description' => __( 'Direct link to the Google Maps place page.', 'directorist-listing-importer' ),
 			],
 			'editorial_summary' => [
-				'label'       => __( 'Editorial Summary', 'directorist-listing-import' ),
-				'description' => __( 'Google editorial summary/about text.', 'directorist-listing-import' ),
+				'label'       => __( 'Editorial Summary', 'directorist-listing-importer' ),
+				'description' => __( 'Google editorial summary/about text.', 'directorist-listing-importer' ),
 			],
 			'rating' => [
-				'label'       => __( 'Google Rating', 'directorist-listing-import' ),
-				'description' => __( 'Average rating returned by Google.', 'directorist-listing-import' ),
+				'label'       => __( 'Google Rating', 'directorist-listing-importer' ),
+				'description' => __( 'Average rating returned by Google.', 'directorist-listing-importer' ),
 			],
 			'user_ratings_total' => [
-				'label'       => __( 'Google Review Count', 'directorist-listing-import' ),
-				'description' => __( 'Total number of Google reviews.', 'directorist-listing-import' ),
+				'label'       => __( 'Google Review Count', 'directorist-listing-importer' ),
+				'description' => __( 'Total number of Google reviews.', 'directorist-listing-importer' ),
 			],
 			'primary_type' => [
-				'label'       => __( 'Primary Type', 'directorist-listing-import' ),
-				'description' => __( 'Google primary place type slug.', 'directorist-listing-import' ),
+				'label'       => __( 'Primary Type', 'directorist-listing-importer' ),
+				'description' => __( 'Google primary place type slug.', 'directorist-listing-importer' ),
 				'mapping_kind' => 'choice_single',
 			],
 			'primary_type_display_name' => [
-				'label'       => __( 'Primary Type Label', 'directorist-listing-import' ),
-				'description' => __( 'Human-readable Google primary type name.', 'directorist-listing-import' ),
+				'label'       => __( 'Primary Type Label', 'directorist-listing-importer' ),
+				'description' => __( 'Human-readable Google primary type name.', 'directorist-listing-importer' ),
 				'mapping_kind' => 'choice_single',
 			],
 			'types' => [
-				'label'       => __( 'All Place Types', 'directorist-listing-import' ),
-				'description' => __( 'Array of all Google place types for the business.', 'directorist-listing-import' ),
+				'label'       => __( 'All Place Types', 'directorist-listing-importer' ),
+				'description' => __( 'Array of all Google place types for the business.', 'directorist-listing-importer' ),
 				'mapping_kind' => 'choice_multi',
 			],
 			'types_text' => [
-				'label'       => __( 'All Place Types (Text)', 'directorist-listing-import' ),
-				'description' => __( 'Comma-separated version of the Google place types.', 'directorist-listing-import' ),
+				'label'       => __( 'All Place Types (Text)', 'directorist-listing-importer' ),
+				'description' => __( 'Comma-separated version of the Google place types.', 'directorist-listing-importer' ),
 			],
 			'business_status' => [
-				'label'       => __( 'Business Status', 'directorist-listing-import' ),
-				'description' => __( 'Google business status enum value.', 'directorist-listing-import' ),
+				'label'       => __( 'Business Status', 'directorist-listing-importer' ),
+				'description' => __( 'Google business status enum value.', 'directorist-listing-importer' ),
 				'mapping_kind' => 'choice_single',
 			],
 			'business_status_label' => [
-				'label'       => __( 'Business Status Label', 'directorist-listing-import' ),
-				'description' => __( 'Human-readable Google business status label.', 'directorist-listing-import' ),
+				'label'       => __( 'Business Status Label', 'directorist-listing-importer' ),
+				'description' => __( 'Human-readable Google business status label.', 'directorist-listing-importer' ),
 				'mapping_kind' => 'choice_single',
 			],
 			'price_level' => [
-				'label'       => __( 'Price Level', 'directorist-listing-import' ),
-				'description' => __( 'Google price level enum value.', 'directorist-listing-import' ),
+				'label'       => __( 'Price Level', 'directorist-listing-importer' ),
+				'description' => __( 'Google price level enum value.', 'directorist-listing-importer' ),
 				'mapping_kind' => 'choice_single',
 				'allowed_special_destinations' => [ 'special:pricing_range' ],
 			],
 			'price_level_label' => [
-				'label'       => __( 'Price Level Label', 'directorist-listing-import' ),
-				'description' => __( 'Human-readable Google price level label.', 'directorist-listing-import' ),
+				'label'       => __( 'Price Level Label', 'directorist-listing-importer' ),
+				'description' => __( 'Human-readable Google price level label.', 'directorist-listing-importer' ),
 				'mapping_kind' => 'choice_single',
 				'allowed_special_destinations' => [ 'special:pricing_range' ],
 			],
 			'price_range_start' => [
-				'label'       => __( 'Price Range Start', 'directorist-listing-import' ),
-				'description' => __( 'Low end of Google price range when available.', 'directorist-listing-import' ),
+				'label'       => __( 'Price Range Start', 'directorist-listing-importer' ),
+				'description' => __( 'Low end of Google price range when available.', 'directorist-listing-importer' ),
 			],
 			'price_range_end' => [
-				'label'       => __( 'Price Range End', 'directorist-listing-import' ),
-				'description' => __( 'High end of Google price range when available.', 'directorist-listing-import' ),
+				'label'       => __( 'Price Range End', 'directorist-listing-importer' ),
+				'description' => __( 'High end of Google price range when available.', 'directorist-listing-importer' ),
 			],
 			'price_range_currency' => [
-				'label'       => __( 'Price Range Currency', 'directorist-listing-import' ),
-				'description' => __( 'Currency code used by Google price range values.', 'directorist-listing-import' ),
+				'label'       => __( 'Price Range Currency', 'directorist-listing-importer' ),
+				'description' => __( 'Currency code used by Google price range values.', 'directorist-listing-importer' ),
 			],
 			'price_range_text' => [
-				'label'       => __( 'Price Range Text', 'directorist-listing-import' ),
-				'description' => __( 'Formatted Google price range string.', 'directorist-listing-import' ),
+				'label'       => __( 'Price Range Text', 'directorist-listing-importer' ),
+				'description' => __( 'Formatted Google price range string.', 'directorist-listing-importer' ),
 			],
 			'plus_code' => [
-				'label'       => __( 'Plus Code', 'directorist-listing-import' ),
-				'description' => __( 'Google Plus Code for the place.', 'directorist-listing-import' ),
+				'label'       => __( 'Plus Code', 'directorist-listing-importer' ),
+				'description' => __( 'Google Plus Code for the place.', 'directorist-listing-importer' ),
 			],
 			'pure_service_area_business' => [
-				'label'       => __( 'Pure Service Area Business', 'directorist-listing-import' ),
-				'description' => __( 'Boolean flag for businesses without a public storefront.', 'directorist-listing-import' ),
+				'label'       => __( 'Pure Service Area Business', 'directorist-listing-importer' ),
+				'description' => __( 'Boolean flag for businesses without a public storefront.', 'directorist-listing-importer' ),
 				'mapping_kind' => 'boolean',
 				'allowed_special_destinations' => [ 'special:hide_map' ],
 			],
@@ -220,23 +220,23 @@ class Field_Mapping {
 	public function get_available_destinations( int $directory_id, string $source_key = '' ): array {
 		$directory_id = $this->resolve_directory_id( $directory_id );
 		$groups       = [
-			__( 'System', 'directorist-listing-import' ) => [
-				'skip'                             => __( 'Do Not Import', 'directorist-listing-import' ),
-				'special:manual_lat'               => __( 'Map Latitude (system)', 'directorist-listing-import' ),
-				'special:manual_lng'               => __( 'Map Longitude (system)', 'directorist-listing-import' ),
-				'special:hide_map'                 => __( 'Hide Map (system)', 'directorist-listing-import' ),
-				'special:directorist_rating'       => __( 'Directorist Rating (system)', 'directorist-listing-import' ),
-				'special:directorist_review_count' => __( 'Directorist Review Count (system)', 'directorist-listing-import' ),
-				'special:pricing_amount'           => __( 'Directorist Price (system)', 'directorist-listing-import' ),
-				'special:pricing_range'            => __( 'Directorist Price Range (system)', 'directorist-listing-import' ),
+			__( 'System', 'directorist-listing-importer' ) => [
+				'skip'                             => __( 'Do Not Import', 'directorist-listing-importer' ),
+				'special:manual_lat'               => __( 'Map Latitude (system)', 'directorist-listing-importer' ),
+				'special:manual_lng'               => __( 'Map Longitude (system)', 'directorist-listing-importer' ),
+				'special:hide_map'                 => __( 'Hide Map (system)', 'directorist-listing-importer' ),
+				'special:directorist_rating'       => __( 'Directorist Rating (system)', 'directorist-listing-importer' ),
+				'special:directorist_review_count' => __( 'Directorist Review Count (system)', 'directorist-listing-importer' ),
+				'special:pricing_amount'           => __( 'Directorist Price (system)', 'directorist-listing-importer' ),
+				'special:pricing_range'            => __( 'Directorist Price Range (system)', 'directorist-listing-importer' ),
 			],
-			__( 'Taxonomies', 'directorist-listing-import' ) => [
-				'taxonomy:' . $this->get_category_taxonomy() => __( 'Directory Categories', 'directorist-listing-import' ),
-				'taxonomy:' . $this->get_location_taxonomy() => __( 'Directory Locations', 'directorist-listing-import' ),
-				'taxonomy:' . $this->get_tag_taxonomy()      => __( 'Directory Tags', 'directorist-listing-import' ),
+			__( 'Taxonomies', 'directorist-listing-importer' ) => [
+				'taxonomy:' . $this->get_category_taxonomy() => __( 'Directory Categories', 'directorist-listing-importer' ),
+				'taxonomy:' . $this->get_location_taxonomy() => __( 'Directory Locations', 'directorist-listing-importer' ),
+				'taxonomy:' . $this->get_tag_taxonomy()      => __( 'Directory Tags', 'directorist-listing-importer' ),
 			],
-			__( 'Standard Fields', 'directorist-listing-import' ) => [],
-			__( 'Custom Fields', 'directorist-listing-import' ) => [],
+			__( 'Standard Fields', 'directorist-listing-importer' ) => [],
+			__( 'Custom Fields', 'directorist-listing-importer' ) => [],
 		];
 
 		foreach ( $this->get_form_fields( $directory_id ) as $field ) {
@@ -247,8 +247,8 @@ class Field_Mapping {
 			$destination = 'field:' . $field['field_key'];
 			$label       = $this->get_destination_label( $field );
 			$group_key   = ( ( $field['widget_group'] ?? '' ) === 'custom' )
-				? __( 'Custom Fields', 'directorist-listing-import' )
-				: __( 'Standard Fields', 'directorist-listing-import' );
+				? __( 'Custom Fields', 'directorist-listing-importer' )
+				: __( 'Standard Fields', 'directorist-listing-importer' );
 
 			$groups[ $group_key ][ $destination ] = $label;
 		}
@@ -309,7 +309,7 @@ class Field_Mapping {
 	 */
 	public function handle_save(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Unauthorized.', 'directorist-listing-import' ) );
+			wp_die( esc_html__( 'Unauthorized.', 'directorist-listing-importer' ) );
 		}
 
 		check_admin_referer( 'dlig_save_google_field_mapping_action', 'dgbi_field_mapping_nonce' );

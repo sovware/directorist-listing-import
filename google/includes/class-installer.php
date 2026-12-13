@@ -26,7 +26,7 @@ class Installer {
 			wp_die(
 				esc_html__(
 					'Listing Importer requires Directorist to be installed and active.',
-					'directorist-listing-import'
+					'directorist-listing-importer'
 				)
 			);
 		}

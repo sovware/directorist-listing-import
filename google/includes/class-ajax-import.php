@@ -72,7 +72,7 @@ class Ajax_Import {
 
 		if ( $combined_count >= 100 ) {
 			wp_send_json_error( [
-				'message' => __( 'You have reached the limit of 100 imports per hour. Please wait before running another import.', 'directorist-listing-import' ),
+				'message' => __( 'You have reached the limit of 100 imports per hour. Please wait before running another import.', 'directorist-listing-importer' ),
 			] );
 		}
 
@@ -81,25 +81,25 @@ class Ajax_Import {
 		$api_key = $this->settings->get_api_key();
 		if ( empty( $api_key ) ) {
 			wp_send_json_error( [
-				'message' => __( 'No Google API key configured. Add your key in the Settings tab.', 'directorist-listing-import' ),
+				'message' => __( 'No Google API key configured. Add your key in the Settings tab.', 'directorist-listing-importer' ),
 			] );
 		}
 
 		$keyword = sanitize_text_field( wp_unslash( $_POST['keyword'] ?? '' ) );
 		if ( empty( $keyword ) ) {
-			wp_send_json_error( [ 'message' => __( 'Keyword is required.', 'directorist-listing-import' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Keyword is required.', 'directorist-listing-importer' ) ] );
 		}
 
 		$location = sanitize_text_field( wp_unslash( $_POST['location'] ?? '' ) );
 		if ( empty( $location ) ) {
-			wp_send_json_error( [ 'message' => __( 'Location is required.', 'directorist-listing-import' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Location is required.', 'directorist-listing-importer' ) ] );
 		}
 
 		$find_new_only   = ! empty( $_POST['find_new_only'] );
 		$update_existing = ! empty( $_POST['update_existing'] );
 		if ( $find_new_only && $update_existing ) {
 			wp_send_json_error( [
-				'message' => __( 'Choose either Find New Listings Only or Update Existing, not both.', 'directorist-listing-import' ),
+				'message' => __( 'Choose either Find New Listings Only or Update Existing, not both.', 'directorist-listing-importer' ),
 			] );
 		}
 
@@ -195,7 +195,7 @@ class Ajax_Import {
 
 		if ( ! $queue ) {
 			wp_send_json_error( [
-				'message' => __( 'Import queue expired or not found. Please start a new import.', 'directorist-listing-import' ),
+				'message' => __( 'Import queue expired or not found. Please start a new import.', 'directorist-listing-importer' ),
 			] );
 			return;
 		}
@@ -204,7 +204,7 @@ class Ajax_Import {
 			wp_send_json_error( [
 				'message' => sprintf(
 					/* translators: %d: place index */
-					__( 'Invalid place index %d.', 'directorist-listing-import' ),
+					__( 'Invalid place index %d.', 'directorist-listing-importer' ),
 					$index
 				),
 			] );
@@ -305,7 +305,7 @@ class Ajax_Import {
 	 */
 	private function verify( string $action ): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( [ 'message' => __( 'Unauthorized.', 'directorist-listing-import' ) ], 403 );
+			wp_send_json_error( [ 'message' => __( 'Unauthorized.', 'directorist-listing-importer' ) ], 403 );
 		}
 		check_ajax_referer( $action, 'nonce' );
 	}

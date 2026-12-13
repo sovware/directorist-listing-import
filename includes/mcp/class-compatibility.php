@@ -9,7 +9,7 @@ final class DLI_MCP_Compatibility {
     /** Check the public entry points before registering tools or waking workers. */
     public static function reason( string $action = '' ): string {
         if ( ! defined( 'ATBDP_VERSION' ) || version_compare( ATBDP_VERSION, self::MINIMUM_CORE, '<' ) ) {
-            return __( 'Listing Importer MCP operations require Directorist 8.11 or later. Update Directorist to use MCP; the Google Business and RSS/Feed screens remain available.', 'directorist-listing-import' );
+            return __( 'Listing Importer MCP operations require Directorist 8.11 or later. Update Directorist to use MCP; the Google Business and RSS/Feed screens remain available.', 'directorist-listing-importer' );
         }
         $methods = [
             'Directorist\MCP\Support\Canonical_Data' => [ 'hash' ],
@@ -35,13 +35,13 @@ final class DLI_MCP_Compatibility {
             }
         }
         if ( 'update-settings' === $action && ( version_compare( ATBDP_VERSION, self::SETTINGS_CORE, '<' ) || ( new \ReflectionMethod( 'Directorist\MCP\Registration\Schema_Validator', 'schema' ) )->getNumberOfParameters() < 3 ) ) {
-            return __( 'Saving settings through MCP requires Directorist 8.11.3 or later. Update Directorist or use the Google Business and RSS/Feed Settings screens.', 'directorist-listing-import' );
+            return __( 'Saving settings through MCP requires Directorist 8.11.3 or later. Update Directorist or use the Google Business and RSS/Feed Settings screens.', 'directorist-listing-importer' );
         }
         return '';
     }
 
     private static function runtime_message(): string {
-        return __( 'Listing Importer MCP operations are unavailable because required Directorist MCP components are missing. Update or reinstall Directorist 8.11.3 or later. The Google Business and RSS/Feed screens remain available.', 'directorist-listing-import' );
+        return __( 'Listing Importer MCP operations are unavailable because required Directorist MCP components are missing. Update or reinstall Directorist 8.11.3 or later. The Google Business and RSS/Feed screens remain available.', 'directorist-listing-importer' );
     }
 
     /** Image writes also depend on the active directory field implementation. */
@@ -52,7 +52,7 @@ final class DLI_MCP_Compatibility {
         if ( ! $definition ) { return ''; }
         $field = \Directorist\Fields\Fields::create( $definition['props'] );
         if ( $field instanceof \Directorist\Fields\Image_Upload_Field && get_class( $field ) !== \Directorist\Fields\Image_Upload_Field::class && ( version_compare( ATBDP_VERSION, self::SETTINGS_CORE, '<' ) || ! $definition['writable'] ) ) {
-            return __( 'MCP image imports for this directory require Directorist 8.11.3 or later. Update Directorist, import without images, or use the native import screen.', 'directorist-listing-import' );
+            return __( 'MCP image imports for this directory require Directorist 8.11.3 or later. Update Directorist, import without images, or use the native import screen.', 'directorist-listing-importer' );
         }
         return '';
     }

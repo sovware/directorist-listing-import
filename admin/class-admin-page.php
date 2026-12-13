@@ -25,8 +25,8 @@ class Directorist_Listing_Import_Admin_Page {
     public static function register_menu(): void {
         add_submenu_page(
             'edit.php?post_type=at_biz_dir',
-            __( 'Listing Importer', 'directorist-listing-import' ),
-            __( 'Listing Importer', 'directorist-listing-import' ),
+            __( 'Listing Importer', 'directorist-listing-importer' ),
+            __( 'Listing Importer', 'directorist-listing-importer' ),
             'manage_options',
             DLI_PAGE_SLUG,
             [ __CLASS__, 'render_page' ]
@@ -54,7 +54,7 @@ class Directorist_Listing_Import_Admin_Page {
 
     public static function render_page(): void {
         if ( ! current_user_can( 'manage_options' ) ) {
-            wp_die( esc_html__( 'You do not have permission to access this page.', 'directorist-listing-import' ) );
+            wp_die( esc_html__( 'You do not have permission to access this page.', 'directorist-listing-importer' ) );
         }
 
         $active_tab = sanitize_key( $_GET['tab'] ?? 'google' );
@@ -63,18 +63,18 @@ class Directorist_Listing_Import_Admin_Page {
         }
 
         $tabs = [
-            'google' => __( 'Google Business', 'directorist-listing-import' ),
-            'rss'    => __( 'From RSS/FEED', 'directorist-listing-import' ),
+            'google' => __( 'Google Business', 'directorist-listing-importer' ),
+            'rss'    => __( 'From RSS/FEED', 'directorist-listing-importer' ),
         ];
         $csv_import_url = admin_url( 'edit.php?post_type=at_biz_dir&page=tools' );
         ?>
         <div class="wrap dli-wrap">
             <div class="dli-header">
                 <div>
-                    <h1><?php esc_html_e( 'Listing Importer', 'directorist-listing-import' ); ?></h1>
+                    <h1><?php esc_html_e( 'Listing Importer', 'directorist-listing-importer' ); ?></h1>
                     <p class="dli-page-intro">
-                        <?php esc_html_e( 'For CSV uploads, use Directorist core importer.', 'directorist-listing-import' ); ?>
-                        <a href="<?php echo esc_url( $csv_import_url ); ?>"><?php esc_html_e( 'Open CSV importer', 'directorist-listing-import' ); ?></a>
+                        <?php esc_html_e( 'For CSV uploads, use Directorist core importer.', 'directorist-listing-importer' ); ?>
+                        <a href="<?php echo esc_url( $csv_import_url ); ?>"><?php esc_html_e( 'Open CSV importer', 'directorist-listing-importer' ); ?></a>
                     </p>
                 </div>
             </div>
@@ -229,7 +229,7 @@ class Directorist_Listing_Import_Admin_Page {
         $feed    = Directorist_Listing_Import_Feed_Manager::get_feed( $feed_id );
 
         if ( ! $feed ) {
-            wp_die( __( 'Feed not found.', 'directorist-listing-import' ) );
+            wp_die( __( 'Feed not found.', 'directorist-listing-importer' ) );
         }
 
         $new_status = ( $feed['status'] ?? 'active' ) === 'active' ? 'paused' : 'active';
@@ -357,7 +357,7 @@ class Directorist_Listing_Import_Admin_Page {
 
         return trim( $message . ' ' . sprintf(
             /* translators: %s is a comma-separated list of listing titles. */
-            __( 'Preview items: %s', 'directorist-listing-import' ),
+            __( 'Preview items: %s', 'directorist-listing-importer' ),
             implode( ', ', array_slice( $titles, 0, 3 ) )
         ) );
     }
@@ -366,6 +366,6 @@ class Directorist_Listing_Import_Admin_Page {
         $host = wp_parse_url( $source_url, PHP_URL_HOST );
         $host = $host ? preg_replace( '/^www\./', '', strtolower( $host ) ) : '';
 
-        return $host ? sprintf( __( '%s Source', 'directorist-listing-import' ), $host ) : __( 'Imported Source', 'directorist-listing-import' );
+        return $host ? sprintf( __( '%s Source', 'directorist-listing-importer' ), $host ) : __( 'Imported Source', 'directorist-listing-importer' );
     }
 }
