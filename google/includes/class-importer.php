@@ -280,7 +280,7 @@ class Importer {
 		];
 
 		if ( empty( $place['place_id'] ) ) {
-			$result['errors'][] = __( 'Skipped: missing place ID.', 'directorist-listing-import' );
+			$result['errors'][] = __( 'Skipped: missing place ID.', 'directorist-listing-importer' );
 			return $result;
 		}
 
@@ -343,7 +343,7 @@ class Importer {
 		if ( is_wp_error( $post_id ) || ! $post_id ) {
 			/* translators: %s: Google place ID */
 			$result['errors'][] = sprintf(
-				__( 'Failed to create listing for place %s.', 'directorist-listing-import' ),
+				__( 'Failed to create listing for place %s.', 'directorist-listing-importer' ),
 				esc_html( $place['place_id'] )
 			);
 			return $result;
@@ -423,7 +423,7 @@ class Importer {
 				'max_results' => $max_results,
 				'lat'         => 0.0,
 				'lng'         => 0.0,
-				'error'       => __( 'Keyword and API key are required.', 'directorist-listing-import' ),
+				'error'       => __( 'Keyword and API key are required.', 'directorist-listing-importer' ),
 			];
 		}
 

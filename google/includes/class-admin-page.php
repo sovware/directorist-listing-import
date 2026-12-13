@@ -100,37 +100,37 @@ class Admin_Page {
 			'ajaxUrl' => preg_replace( '#^https?:#', '', admin_url( 'admin-ajax.php' ) ),
 			'nonce'   => wp_create_nonce( 'dlig_ajax' ),
 			'i18n'    => [
-				'keyword_required'  => __( 'Please enter a keyword before importing.', 'directorist-listing-import' ),
-				'location_required' => __( 'Please enter a location before importing.', 'directorist-listing-import' ),
-				'searching'         => __( 'Searching Google Places…', 'directorist-listing-import' ),
+				'keyword_required'  => __( 'Please enter a keyword before importing.', 'directorist-listing-importer' ),
+				'location_required' => __( 'Please enter a location before importing.', 'directorist-listing-importer' ),
+				'searching'         => __( 'Searching Google Places…', 'directorist-listing-importer' ),
 				/* translators: %d: number of places found */
-				'preview_heading'   => __( 'Found %d place(s). Select which to import:', 'directorist-listing-import' ),
+				'preview_heading'   => __( 'Found %d place(s). Select which to import:', 'directorist-listing-importer' ),
 				/* translators: 1: new place count, 2: already-imported place count */
-				'new_preview_heading' => __( 'Found %1$d new place(s); skipped %2$d already imported. Select which to import:', 'directorist-listing-import' ),
-				'select_all'        => __( 'Select All', 'directorist-listing-import' ),
-				'deselect_all'      => __( 'Deselect All', 'directorist-listing-import' ),
+				'new_preview_heading' => __( 'Found %1$d new place(s); skipped %2$d already imported. Select which to import:', 'directorist-listing-importer' ),
+				'select_all'        => __( 'Select All', 'directorist-listing-importer' ),
+				'deselect_all'      => __( 'Deselect All', 'directorist-listing-importer' ),
 				/* translators: %d: number of selected places */
-				'import_selected'   => __( 'Import %d Selected', 'directorist-listing-import' ),
-				'none_selected'     => __( 'Please select at least one listing to import.', 'directorist-listing-import' ),
-				'already_imported'  => __( 'Already imported', 'directorist-listing-import' ),
+				'import_selected'   => __( 'Import %d Selected', 'directorist-listing-importer' ),
+				'none_selected'     => __( 'Please select at least one listing to import.', 'directorist-listing-importer' ),
+				'already_imported'  => __( 'Already imported', 'directorist-listing-importer' ),
 				/* translators: 1: current index, 2: total, 3: place name */
-				'importing'         => __( 'Importing %1$d of %2$d: %3$s', 'directorist-listing-import' ),
-				'finishing'         => __( 'Finishing up…', 'directorist-listing-import' ),
-				'search_failed'     => __( 'Search failed. Please check your API key and try again.', 'directorist-listing-import' ),
-				'ajax_error'        => __( 'A network error occurred. Please try again.', 'directorist-listing-import' ),
+				'importing'         => __( 'Importing %1$d of %2$d: %3$s', 'directorist-listing-importer' ),
+				'finishing'         => __( 'Finishing up…', 'directorist-listing-importer' ),
+				'search_failed'     => __( 'Search failed. Please check your API key and try again.', 'directorist-listing-importer' ),
+				'ajax_error'        => __( 'A network error occurred. Please try again.', 'directorist-listing-importer' ),
 					/* translators: 1: imported count, 2: skipped count */
-					'done'              => __( '%1$d listing(s) imported, %2$d skipped.', 'directorist-listing-import' ),
+					'done'              => __( '%1$d listing(s) imported, %2$d skipped.', 'directorist-listing-importer' ),
 					/* translators: %d: updated count */
-					'updated'           => __( '%d listing(s) refreshed with new data from Google.', 'directorist-listing-import' ),
-					'no_results'        => __( 'No places found for that keyword and location.', 'directorist-listing-import' ),
+					'updated'           => __( '%d listing(s) refreshed with new data from Google.', 'directorist-listing-importer' ),
+					'no_results'        => __( 'No places found for that keyword and location.', 'directorist-listing-importer' ),
 					/* translators: %d: already-imported place count */
-					'no_new_results'    => __( 'No new listings are available. %d matching place(s) are already imported. Google provides at most 60 results for one search.', 'directorist-listing-import' ),
+					'no_new_results'    => __( 'No new listings are available. %d matching place(s) are already imported. Google provides at most 60 results for one search.', 'directorist-listing-importer' ),
 					/* translators: %d: review count */
-					'reviews'           => __( '%d Google review(s) imported as Directorist reviews.', 'directorist-listing-import' ),
+					'reviews'           => __( '%d Google review(s) imported as Directorist reviews.', 'directorist-listing-importer' ),
 					/* translators: %d: description count */
-					'descriptions'      => __( '%d listing(s) received Google editorial summary data.', 'directorist-listing-import' ),
-					'errors_heading'    => __( 'Some listings could not be imported:', 'directorist-listing-import' ),
-					'confirm_navigate'  => __( 'An import is in progress. Leaving this page will stop it. Are you sure?', 'directorist-listing-import' ),
+					'descriptions'      => __( '%d listing(s) received Google editorial summary data.', 'directorist-listing-importer' ),
+					'errors_heading'    => __( 'Some listings could not be imported:', 'directorist-listing-importer' ),
+					'confirm_navigate'  => __( 'An import is in progress. Leaving this page will stop it. Are you sure?', 'directorist-listing-importer' ),
 				],
 			] );
 		}
@@ -143,15 +143,15 @@ class Admin_Page {
 
 	public function render_embedded_page(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'directorist-listing-import' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'directorist-listing-importer' ) );
 		}
 
 			$active_tab = isset( $_GET['google_tab'] ) ? sanitize_key( $_GET['google_tab'] ) : 'import'; // phpcs:ignore WordPress.Security.NonceVerification
 			$tabs = [
-				'import'   => __( 'Import', 'directorist-listing-import' ),
-				'mapping'  => __( 'Field Mapping', 'directorist-listing-import' ),
-				'history'  => __( 'Import History', 'directorist-listing-import' ),
-				'settings' => __( 'Settings', 'directorist-listing-import' ),
+				'import'   => __( 'Import', 'directorist-listing-importer' ),
+				'mapping'  => __( 'Field Mapping', 'directorist-listing-importer' ),
+				'history'  => __( 'Import History', 'directorist-listing-importer' ),
+				'settings' => __( 'Settings', 'directorist-listing-importer' ),
 			];
 		?>
 		<div class="dgbi-wrap">
@@ -190,9 +190,9 @@ class Admin_Page {
 		$sources      = $this->field_mapping->get_source_fields();
 		$mapping      = $this->field_mapping->get_effective_mapping( $directory_id );
 		?>
-		<h2><?php esc_html_e( 'Field Mapping', 'directorist-listing-import' ); ?></h2>
+		<h2><?php esc_html_e( 'Field Mapping', 'directorist-listing-importer' ); ?></h2>
 		<p class="description">
-			<?php esc_html_e( 'Map Google Places data into the selected Directorist directory type. Custom fields are loaded directly from that directory type’s submission form.', 'directorist-listing-import' ); ?>
+			<?php esc_html_e( 'Map Google Places data into the selected Directorist directory type. Custom fields are loaded directly from that directory type’s submission form.', 'directorist-listing-importer' ); ?>
 		</p>
 
 		<?php if ( ! empty( $types ) ) : ?>
@@ -201,7 +201,7 @@ class Admin_Page {
 				<input type="hidden" name="page" value="<?php echo esc_attr( DLI_PAGE_SLUG ); ?>">
 				<input type="hidden" name="tab" value="google">
 				<input type="hidden" name="google_tab" value="mapping">
-				<label for="dgbi_mapping_directory"><strong><?php esc_html_e( 'Directory Type', 'directorist-listing-import' ); ?></strong></label>
+				<label for="dgbi_mapping_directory"><strong><?php esc_html_e( 'Directory Type', 'directorist-listing-importer' ); ?></strong></label>
 				<select id="dgbi_mapping_directory" name="dgbi_mapping_directory" onchange="this.form.submit()">
 					<?php foreach ( $types as $type_id => $label ) : ?>
 						<option value="<?php echo esc_attr( $type_id ); ?>" <?php selected( $directory_id, $type_id ); ?>>
@@ -220,9 +220,9 @@ class Admin_Page {
 			<table class="widefat striped dgbi-field-map-table">
 				<thead>
 					<tr>
-						<th><?php esc_html_e( 'Google Field', 'directorist-listing-import' ); ?></th>
-						<th><?php esc_html_e( 'Description', 'directorist-listing-import' ); ?></th>
-						<th><?php esc_html_e( 'Directorist Destination', 'directorist-listing-import' ); ?></th>
+						<th><?php esc_html_e( 'Google Field', 'directorist-listing-importer' ); ?></th>
+						<th><?php esc_html_e( 'Description', 'directorist-listing-importer' ); ?></th>
+						<th><?php esc_html_e( 'Directorist Destination', 'directorist-listing-importer' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -253,18 +253,18 @@ class Admin_Page {
 			</table>
 
 			<p class="description dgbi-note">
-				<?php esc_html_e( 'Each Directorist destination can only be assigned once. Structured Google fields like business type, status, service-area flags, and multi-type values now only show compatible Directorist field types. Required Google system data like place ID, selected directory type, and listing expiry defaults still continue automatically.', 'directorist-listing-import' ); ?>
+				<?php esc_html_e( 'Each Directorist destination can only be assigned once. Structured Google fields like business type, status, service-area flags, and multi-type values now only show compatible Directorist field types. Required Google system data like place ID, selected directory type, and listing expiry defaults still continue automatically.', 'directorist-listing-importer' ); ?>
 			</p>
 
-			<?php submit_button( __( 'Save Mapping', 'directorist-listing-import' ) ); ?>
+			<?php submit_button( __( 'Save Mapping', 'directorist-listing-importer' ) ); ?>
 			<?php
 			submit_button(
-				__( 'Reset to Default Mapping', 'directorist-listing-import' ),
+				__( 'Reset to Default Mapping', 'directorist-listing-importer' ),
 				'secondary',
 				'dgbi_reset_field_map',
 				false,
 				[
-					'onclick' => 'return confirm("' . esc_js( __( 'Reset this directory type to the default Google field mapping?', 'directorist-listing-import' ) ) . '");',
+					'onclick' => 'return confirm("' . esc_js( __( 'Reset this directory type to the default Google field mapping?', 'directorist-listing-importer' ) ) . '");',
 				]
 			);
 			?>
@@ -282,9 +282,9 @@ class Admin_Page {
 					<?php
 					printf(
 						/* translators: %s: Settings tab URL */
-						esc_html__( 'No Google API key configured. Please add your key in the %s tab before importing.', 'directorist-listing-import' ),
+						esc_html__( 'No Google API key configured. Please add your key in the %s tab before importing.', 'directorist-listing-importer' ),
 						'<a href="' . esc_url( add_query_arg( [ 'page' => DLI_PAGE_SLUG, 'tab' => 'google', 'google_tab' => 'settings' ], admin_url( 'edit.php?post_type=at_biz_dir' ) ) ) . '">'
-						. esc_html__( 'Settings', 'directorist-listing-import' )
+						. esc_html__( 'Settings', 'directorist-listing-importer' )
 						. '</a>'
 					);
 					?>
@@ -300,7 +300,7 @@ class Admin_Page {
 
 				<tr>
 					<th scope="row">
-						<label for="dgbi_keyword"><?php esc_html_e( 'Keyword', 'directorist-listing-import' ); ?> <span class="required">*</span></label>
+						<label for="dgbi_keyword"><?php esc_html_e( 'Keyword', 'directorist-listing-importer' ); ?> <span class="required">*</span></label>
 					</th>
 					<td>
 						<input
@@ -308,7 +308,7 @@ class Admin_Page {
 							id="dgbi_keyword"
 							name="keyword"
 							class="regular-text"
-							placeholder="<?php esc_attr_e( 'e.g. Restaurant, Dentist, Hotel', 'directorist-listing-import' ); ?>"
+							placeholder="<?php esc_attr_e( 'e.g. Restaurant, Dentist, Hotel', 'directorist-listing-importer' ); ?>"
 							required
 						>
 					</td>
@@ -316,7 +316,7 @@ class Admin_Page {
 
 				<tr>
 					<th scope="row">
-						<label for="dgbi_location"><?php esc_html_e( 'Location', 'directorist-listing-import' ); ?> <span class="required">*</span></label>
+						<label for="dgbi_location"><?php esc_html_e( 'Location', 'directorist-listing-importer' ); ?> <span class="required">*</span></label>
 					</th>
 					<td>
 						<input
@@ -324,7 +324,7 @@ class Admin_Page {
 							id="dgbi_location"
 							name="location"
 							class="regular-text"
-							placeholder="<?php esc_attr_e( 'e.g. New York, Madrid, London', 'directorist-listing-import' ); ?>"
+							placeholder="<?php esc_attr_e( 'e.g. New York, Madrid, London', 'directorist-listing-importer' ); ?>"
 							required
 						>
 					</td>
@@ -332,7 +332,7 @@ class Admin_Page {
 
 				<tr>
 					<th scope="row">
-						<label for="dgbi_radius"><?php esc_html_e( 'Radius (metres)', 'directorist-listing-import' ); ?></label>
+						<label for="dgbi_radius"><?php esc_html_e( 'Radius (metres)', 'directorist-listing-importer' ); ?></label>
 					</th>
 					<td>
 						<input type="number" id="dgbi_radius" name="radius" class="small-text" min="0" max="50000" value="5000">
@@ -341,7 +341,7 @@ class Admin_Page {
 
 				<tr>
 					<th scope="row">
-						<label for="dgbi_category_id"><?php esc_html_e( 'Directorist Category', 'directorist-listing-import' ); ?></label>
+						<label for="dgbi_category_id"><?php esc_html_e( 'Directorist Category', 'directorist-listing-importer' ); ?></label>
 					</th>
 					<td>
 						<?php
@@ -353,7 +353,7 @@ class Admin_Page {
 						if ( ! empty( $categories ) && ! is_wp_error( $categories ) ) :
 							?>
 							<select id="dgbi_category_id" name="category_id">
-								<option value="0"><?php esc_html_e( '— None —', 'directorist-listing-import' ); ?></option>
+								<option value="0"><?php esc_html_e( '— None —', 'directorist-listing-importer' ); ?></option>
 								<?php foreach ( $categories as $cat ) : ?>
 									<option value="<?php echo esc_attr( $cat->term_id ); ?>">
 										<?php echo esc_html( $cat->name ); ?>
@@ -362,7 +362,7 @@ class Admin_Page {
 							</select>
 						<?php else : ?>
 							<p class="description">
-								<?php esc_html_e( 'No categories found. Create categories in Directorist first.', 'directorist-listing-import' ); ?>
+								<?php esc_html_e( 'No categories found. Create categories in Directorist first.', 'directorist-listing-importer' ); ?>
 								<input type="hidden" name="category_id" value="0">
 							</p>
 						<?php endif; ?>
@@ -378,11 +378,11 @@ class Admin_Page {
 				if ( ! empty( $locations ) && ! is_wp_error( $locations ) ) : ?>
 				<tr>
 					<th scope="row">
-						<label for="dgbi_location_id"><?php esc_html_e( 'Directorist Location', 'directorist-listing-import' ); ?></label>
+						<label for="dgbi_location_id"><?php esc_html_e( 'Directorist Location', 'directorist-listing-importer' ); ?></label>
 					</th>
 					<td>
 						<select id="dgbi_location_id" name="location_id">
-							<option value="0"><?php esc_html_e( '— None —', 'directorist-listing-import' ); ?></option>
+							<option value="0"><?php esc_html_e( '— None —', 'directorist-listing-importer' ); ?></option>
 							<?php foreach ( $locations as $loc ) : ?>
 								<option value="<?php echo esc_attr( $loc->term_id ); ?>">
 									<?php echo esc_html( $loc->name ); ?>
@@ -400,11 +400,11 @@ class Admin_Page {
 					?>
 				<tr>
 					<th scope="row">
-						<label for="dgbi_directory_type"><?php esc_html_e( 'Directory Type', 'directorist-listing-import' ); ?></label>
+						<label for="dgbi_directory_type"><?php esc_html_e( 'Directory Type', 'directorist-listing-importer' ); ?></label>
 					</th>
 					<td>
 						<select id="dgbi_directory_type" name="directory_type">
-							<option value=""><?php esc_html_e( '— Default —', 'directorist-listing-import' ); ?></option>
+							<option value=""><?php esc_html_e( '— Default —', 'directorist-listing-importer' ); ?></option>
 							<?php foreach ( $directory_types as $slug => $label ) : ?>
 								<option value="<?php echo esc_attr( $slug ); ?>">
 									<?php echo esc_html( $label ); ?>
@@ -417,13 +417,13 @@ class Admin_Page {
 
 				<tr>
 					<th scope="row">
-						<label for="dgbi_post_status"><?php esc_html_e( 'Listing Status', 'directorist-listing-import' ); ?></label>
+						<label for="dgbi_post_status"><?php esc_html_e( 'Listing Status', 'directorist-listing-importer' ); ?></label>
 					</th>
 					<td>
 						<select id="dgbi_post_status" name="post_status">
 							<?php
 							$default_status = $this->settings->get_default_status();
-							foreach ( [ 'draft' => __( 'Draft', 'directorist-listing-import' ), 'pending' => __( 'Pending Review', 'directorist-listing-import' ), 'publish' => __( 'Published', 'directorist-listing-import' ) ] as $val => $label ) {
+							foreach ( [ 'draft' => __( 'Draft', 'directorist-listing-importer' ), 'pending' => __( 'Pending Review', 'directorist-listing-importer' ), 'publish' => __( 'Published', 'directorist-listing-importer' ) ] as $val => $label ) {
 								printf(
 									'<option value="%s" %s>%s</option>',
 									esc_attr( $val ),
@@ -438,7 +438,7 @@ class Admin_Page {
 
 				<tr>
 					<th scope="row">
-						<label for="dgbi_max_results"><?php esc_html_e( 'Max Listings', 'directorist-listing-import' ); ?></label>
+						<label for="dgbi_max_results"><?php esc_html_e( 'Max Listings', 'directorist-listing-importer' ); ?></label>
 					</th>
 					<td>
 						<input
@@ -455,12 +455,12 @@ class Admin_Page {
 
 				<tr class="dli-form-section-row">
 					<th colspan="2">
-						<span><?php esc_html_e( 'Options', 'directorist-listing-import' ); ?></span>
+						<span><?php esc_html_e( 'Options', 'directorist-listing-importer' ); ?></span>
 					</th>
 				</tr>
 
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Import Reviews', 'directorist-listing-import' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Import Reviews', 'directorist-listing-importer' ); ?></th>
 					<td>
 						<label>
 							<input
@@ -468,37 +468,37 @@ class Admin_Page {
 								name="import_reviews"
 								value="1"
 							>
-							<?php esc_html_e( 'Only a few Google review comments can be imported, but the rating is based on the full Google review score.', 'directorist-listing-import' ); ?>
+							<?php esc_html_e( 'Only a few Google review comments can be imported, but the rating is based on the full Google review score.', 'directorist-listing-importer' ); ?>
 						</label>
 					</td>
 				</tr>
 
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Import Photos', 'directorist-listing-import' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Import Photos', 'directorist-listing-importer' ); ?></th>
 					<td>
 						<label>
 							<input type="checkbox" name="import_photos" value="1">
-							<?php esc_html_e( 'Sideload first Google photo as listing featured image', 'directorist-listing-import' ); ?>
+							<?php esc_html_e( 'Sideload first Google photo as listing featured image', 'directorist-listing-importer' ); ?>
 						</label>
 					</td>
 				</tr>
 
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Find New Listings Only', 'directorist-listing-import' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Find New Listings Only', 'directorist-listing-importer' ); ?></th>
 					<td>
 						<label>
 							<input type="checkbox" name="find_new_only" value="1" checked>
-							<?php esc_html_e( 'Skip already imported businesses and continue through Google results to find the next new listings', 'directorist-listing-import' ); ?>
+							<?php esc_html_e( 'Skip already imported businesses and continue through Google results to find the next new listings', 'directorist-listing-importer' ); ?>
 						</label>
 					</td>
 				</tr>
 
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Update Existing', 'directorist-listing-import' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Update Existing', 'directorist-listing-importer' ); ?></th>
 					<td>
 						<label>
 							<input type="checkbox" name="update_existing" value="1">
-							<?php esc_html_e( 'Refresh listings that were already imported (address, phone, hours, rating)', 'directorist-listing-import' ); ?>
+							<?php esc_html_e( 'Refresh listings that were already imported (address, phone, hours, rating)', 'directorist-listing-importer' ); ?>
 						</label>
 					</td>
 				</tr>
@@ -506,15 +506,15 @@ class Admin_Page {
 			</table>
 
 			<div class="dgbi-cost-control">
-				<strong><?php esc_html_e( 'Manage Google API costs', 'directorist-listing-import' ); ?></strong>
+				<strong><?php esc_html_e( 'Manage Google API costs', 'directorist-listing-importer' ); ?></strong>
 				<p>
-					<?php esc_html_e( 'Google may charge for Places API usage when you search and import businesses. To stay in control of spending, set a monthly budget and email alerts in Google Cloud Console.', 'directorist-listing-import' ); ?>
+					<?php esc_html_e( 'Google may charge for Places API usage when you search and import businesses. To stay in control of spending, set a monthly budget and email alerts in Google Cloud Console.', 'directorist-listing-importer' ); ?>
 				</p>
 			</div>
 
 			<?php
 			submit_button(
-				__( 'Import Businesses', 'directorist-listing-import' ),
+				__( 'Import Businesses', 'directorist-listing-importer' ),
 				'primary',
 				'dgbi_submit',
 				true,
@@ -548,23 +548,23 @@ class Admin_Page {
 	private function render_history_tab(): void {
 		$history = get_option( 'dgbi_import_history', [] );
 		?>
-		<h2><?php esc_html_e( 'Import History', 'directorist-listing-import' ); ?></h2>
+		<h2><?php esc_html_e( 'Import History', 'directorist-listing-importer' ); ?></h2>
 
 		<?php if ( empty( $history ) ) : ?>
-			<p><?php esc_html_e( 'No imports have been run yet.', 'directorist-listing-import' ); ?></p>
+			<p><?php esc_html_e( 'No imports have been run yet.', 'directorist-listing-importer' ); ?></p>
 		<?php else : ?>
 			<table class="widefat striped dgbi-history-table">
 				<thead>
 					<tr>
-						<th><?php esc_html_e( 'Time', 'directorist-listing-import' ); ?></th>
-						<th><?php esc_html_e( 'User', 'directorist-listing-import' ); ?></th>
-						<th><?php esc_html_e( 'Keyword', 'directorist-listing-import' ); ?></th>
-						<th><?php esc_html_e( 'Location', 'directorist-listing-import' ); ?></th>
-						<th><?php esc_html_e( 'Status', 'directorist-listing-import' ); ?></th>
-						<th><?php esc_html_e( 'Imported', 'directorist-listing-import' ); ?></th>
-						<th><?php esc_html_e( 'Skipped', 'directorist-listing-import' ); ?></th>
-						<th><?php esc_html_e( 'Reviews', 'directorist-listing-import' ); ?></th>
-						<th><?php esc_html_e( 'Errors', 'directorist-listing-import' ); ?></th>
+						<th><?php esc_html_e( 'Time', 'directorist-listing-importer' ); ?></th>
+						<th><?php esc_html_e( 'User', 'directorist-listing-importer' ); ?></th>
+						<th><?php esc_html_e( 'Keyword', 'directorist-listing-importer' ); ?></th>
+						<th><?php esc_html_e( 'Location', 'directorist-listing-importer' ); ?></th>
+						<th><?php esc_html_e( 'Status', 'directorist-listing-importer' ); ?></th>
+						<th><?php esc_html_e( 'Imported', 'directorist-listing-importer' ); ?></th>
+						<th><?php esc_html_e( 'Skipped', 'directorist-listing-importer' ); ?></th>
+						<th><?php esc_html_e( 'Reviews', 'directorist-listing-importer' ); ?></th>
+						<th><?php esc_html_e( 'Errors', 'directorist-listing-importer' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -574,7 +574,7 @@ class Admin_Page {
 						<td>
 							<?php
 							$user = get_userdata( intval( $entry['user_id'] ?? 0 ) );
-							echo esc_html( $user ? $user->user_login : __( 'Unknown', 'directorist-listing-import' ) );
+							echo esc_html( $user ? $user->user_login : __( 'Unknown', 'directorist-listing-importer' ) );
 							?>
 						</td>
 						<td><?php echo esc_html( $entry['keyword'] ?? '' ); ?></td>
@@ -589,7 +589,7 @@ class Admin_Page {
 							if ( ! empty( $errors ) ) {
 								echo '<span class="dgbi-errors" title="' . esc_attr( implode( ' | ', $errors ) ) . '">';
 								/* translators: %d: number of errors */
-								echo esc_html( sprintf( _n( '%d error', '%d errors', count( $errors ), 'directorist-listing-import' ), count( $errors ) ) );
+								echo esc_html( sprintf( _n( '%d error', '%d errors', count( $errors ), 'directorist-listing-importer' ), count( $errors ) ) );
 								echo '</span>';
 							} else {
 								echo '—';
@@ -606,11 +606,11 @@ class Admin_Page {
 				<input type="hidden" name="dgbi_clear_history" value="1">
 				<?php
 				submit_button(
-					__( 'Clear All History', 'directorist-listing-import' ),
+					__( 'Clear All History', 'directorist-listing-importer' ),
 					'delete',
 					'dgbi_clear_btn',
 					false,
-					[ 'onclick' => 'return confirm("' . esc_js( __( 'Are you sure you want to clear all import history?', 'directorist-listing-import' ) ) . '");' ]
+					[ 'onclick' => 'return confirm("' . esc_js( __( 'Are you sure you want to clear all import history?', 'directorist-listing-importer' ) ) . '");' ]
 				);
 				?>
 			</form>
@@ -628,10 +628,10 @@ class Admin_Page {
 		if ( ! empty( $_POST['dgbi_clear_history'] ) ) {
 			// FIXED: explicit capability check BEFORE nonce (audit §3.4)
 			if ( ! current_user_can( 'manage_options' ) ) {
-				wp_die( esc_html__( 'Unauthorized.', 'directorist-listing-import' ) );
+				wp_die( esc_html__( 'Unauthorized.', 'directorist-listing-importer' ) );
 			}
 			if ( empty( $_POST['dgbi_clear_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['dgbi_clear_nonce'] ), 'dgbi_clear_history_action' ) ) {
-				wp_die( esc_html__( 'Security check failed.', 'directorist-listing-import' ) );
+				wp_die( esc_html__( 'Security check failed.', 'directorist-listing-importer' ) );
 			}
 			\DLI_MCP_Compatibility::native_lock();
 			update_option( 'dgbi_import_history', [], false );
@@ -661,37 +661,37 @@ class Admin_Page {
 
 			// Settings saved
 			if ( ! empty( $_GET['dgbi_settings_saved'] ) ) {
-				echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings saved.', 'directorist-listing-import' ) . '</p></div>';
+				echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings saved.', 'directorist-listing-importer' ) . '</p></div>';
 			}
 
 			if ( ! empty( $_GET['dgbi_key_removed'] ) ) {
-				echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html__( 'API key removed. Imports will not work until a new key is added.', 'directorist-listing-import' ) . '</p></div>';
+				echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html__( 'API key removed. Imports will not work until a new key is added.', 'directorist-listing-importer' ) . '</p></div>';
 			}
 
 			if ( ! empty( $_GET['dgbi_mapping_saved'] ) ) {
-				echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Field mapping saved.', 'directorist-listing-import' ) . '</p></div>';
+				echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Field mapping saved.', 'directorist-listing-importer' ) . '</p></div>';
 			}
 
 			if ( ! empty( $_GET['dgbi_mapping_reset'] ) ) {
-				echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Field mapping reset to defaults.', 'directorist-listing-import' ) . '</p></div>';
+				echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Field mapping reset to defaults.', 'directorist-listing-importer' ) . '</p></div>';
 			}
 
 			// History cleared
 			if ( ! empty( $_GET['dgbi_cleared'] ) ) {
-				echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Import history cleared.', 'directorist-listing-import' ) . '</p></div>';
+				echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Import history cleared.', 'directorist-listing-importer' ) . '</p></div>';
 			}
 
 		// Import errors
 		if ( ! empty( $_GET['dgbi_error'] ) ) {
 			$code    = sanitize_key( $_GET['dgbi_error'] );
 			$messages = [
-				'missing_keyword'    => __( 'Import failed: keyword is required.', 'directorist-listing-import' ),
-				'no_api_key'         => __( 'Import failed: no Google API key configured. Please add your key in the Settings tab.', 'directorist-listing-import' ),
-				'rate_limit_exceeded' => __( 'Import failed: you have reached the limit of 100 imports per hour. Please wait before running another import.', 'directorist-listing-import' ),
+				'missing_keyword'    => __( 'Import failed: keyword is required.', 'directorist-listing-importer' ),
+				'no_api_key'         => __( 'Import failed: no Google API key configured. Please add your key in the Settings tab.', 'directorist-listing-importer' ),
+				'rate_limit_exceeded' => __( 'Import failed: you have reached the limit of 100 imports per hour. Please wait before running another import.', 'directorist-listing-importer' ),
 			];
 			$msg = $messages[ $code ] ?? sprintf(
 				/* translators: %s: error code */
-				__( 'Import failed: %s', 'directorist-listing-import' ),
+				__( 'Import failed: %s', 'directorist-listing-importer' ),
 				esc_html( $code )
 			);
 			echo '<div class="notice notice-error"><p>' . esc_html( $msg ) . '</p></div>';
@@ -707,7 +707,7 @@ class Admin_Page {
 
 			$msg = sprintf(
 				/* translators: 1: imported count 2: skipped count */
-				__( '%1$d listing(s) imported, %2$d skipped (already exist).', 'directorist-listing-import' ),
+				__( '%1$d listing(s) imported, %2$d skipped (already exist).', 'directorist-listing-importer' ),
 				$imported,
 				$skipped
 			);
@@ -717,7 +717,7 @@ class Admin_Page {
 				echo '<div class="notice notice-info is-dismissible"><p>' . esc_html(
 					sprintf(
 						/* translators: %d: review count */
-						__( '%d Google review(s) imported as Directorist reviews.', 'directorist-listing-import' ),
+						__( '%d Google review(s) imported as Directorist reviews.', 'directorist-listing-importer' ),
 						$reviews
 					)
 				) . '</p></div>';
@@ -727,7 +727,7 @@ class Admin_Page {
 					echo '<div class="notice notice-info is-dismissible"><p>' . esc_html(
 						sprintf(
 							/* translators: %d: description count */
-							__( '%d listing(s) received Google editorial summary data.', 'directorist-listing-import' ),
+							__( '%d listing(s) received Google editorial summary data.', 'directorist-listing-importer' ),
 							$descs
 						)
 					) . '</p></div>';
@@ -739,7 +739,7 @@ class Admin_Page {
 			$errors = get_transient( 'dgbi_last_errors_' . get_current_user_id() );
 			if ( ! empty( $errors ) && is_array( $errors ) ) {
 				echo '<div class="notice notice-warning is-dismissible"><p>'
-					. esc_html__( 'Some listings could not be imported:', 'directorist-listing-import' )
+					. esc_html__( 'Some listings could not be imported:', 'directorist-listing-importer' )
 					. '</p><ul>';
 				foreach ( $errors as $e ) {
 					echo '<li>' . esc_html( $e ) . '</li>';

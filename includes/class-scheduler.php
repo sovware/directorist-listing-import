@@ -36,7 +36,7 @@ class Directorist_Listing_Import_Scheduler {
      */
     public static function handle_run_now(): void {
         if ( ! current_user_can( 'manage_options' ) ) {
-            wp_die( __( 'Unauthorized', 'directorist-listing-import' ) );
+            wp_die( __( 'Unauthorized', 'directorist-listing-importer' ) );
         }
 
         check_admin_referer( 'dli_run_now' );
@@ -45,7 +45,7 @@ class Directorist_Listing_Import_Scheduler {
         $feed    = Directorist_Listing_Import_Feed_Manager::get_feed( $feed_id );
 
         if ( ! $feed ) {
-            wp_die( __( 'Feed not found.', 'directorist-listing-import' ) );
+            wp_die( __( 'Feed not found.', 'directorist-listing-importer' ) );
         }
 
         $importer = new Directorist_Listing_Import_Importer();

@@ -3,12 +3,12 @@
  * Plugin Name:       Directorist - Listing Importer
  * Plugin URI:        https://directorist.com/
  * Description:       Bulk import listings from Google Business Profile data and legal RSS/feed sources.
- * Version:           1.1.1
+ * Version:           1.1.2
  * Author:            wpwax
  * Author URI:        https://wpwax.com/
  * License:           GPL-2.0+
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.txt
- * Text Domain:       directorist-listing-import
+ * Text Domain:       directorist-listing-importer
  * Domain Path:       /languages
  * Requires at least: 5.8
  * Requires PHP:      7.4
@@ -19,11 +19,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // ── Constants ────────────────────────────────────────────────────────────────
-define( 'DLI_VERSION',   '1.1.1' );
+define( 'DLI_VERSION',   '1.1.2' );
 define( 'DLI_FILE',      __FILE__ );
 define( 'DLI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DLI_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'DLI_TEXT_DOMAIN', 'directorist-listing-import' );
+define( 'DLI_TEXT_DOMAIN', 'directorist-listing-importer' );
 define( 'DLI_PAGE_SLUG', 'directorist-listing-import' );
 define( 'DLI_OPTION_FEEDS', 'directorist_listing_import_feeds' );
 define( 'DLI_OPTION_LOGS',  'directorist_listing_import_logs' );
@@ -90,6 +90,9 @@ function directorist_listing_import_update_controller(): void {
     $subscription_data = is_array( $subscription_data ) ? $subscription_data : [];
     $license_item      = $subscription_data['directorist-listing-importer'] ?? [];
     $license_key       = $license_item['license'] ?? '';
+    if ( '' === $license_key ) {
+        $license_key = $subscription_data['directorist-listing-import']['license'] ?? '';
+    }
 
     new EDD_SL_Plugin_Updater( DLI_AUTHOR_URL, DLI_FILE, [
         'version' => DLI_VERSION,
@@ -111,7 +114,7 @@ function directorist_listing_import_init() {
     if ( ! defined( 'ATBDP_VERSION' ) ) {
         add_action( 'admin_notices', function () {
             echo '<div class="notice notice-error"><p>';
-            echo esc_html__( 'Listing Importer requires Directorist to be installed and activated.', 'directorist-listing-import' );
+            echo esc_html__( 'Listing Importer requires Directorist to be installed and activated.', 'directorist-listing-importer' );
             echo '</p></div>';
         } );
         return;

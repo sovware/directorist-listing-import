@@ -109,7 +109,7 @@ class Google_Places_Client {
 	 */
 	public function search( string $query, int $radius, int $max = 20, float $lat = 0.0, float $lng = 0.0 ): array {
 		if ( empty( $this->api_key ) ) {
-			return [ 'places' => [], 'error' => __( 'No API key configured.', 'directorist-listing-import' ) ];
+			return [ 'places' => [], 'error' => __( 'No API key configured.', 'directorist-listing-importer' ) ];
 		}
 
 		$max           = \max( 1, \min( 60, $max ) );
@@ -169,7 +169,7 @@ class Google_Places_Client {
 		if ( empty( $this->api_key ) ) {
 			return [
 				'places'          => [],
-				'error'           => __( 'No API key configured.', 'directorist-listing-import' ),
+				'error'           => __( 'No API key configured.', 'directorist-listing-importer' ),
 				'next_page_token' => '',
 			];
 		}
@@ -219,16 +219,16 @@ class Google_Places_Client {
 		$data = is_array( $data ) ? $data : [];
 
 		if ( isset( $data['error'] ) ) {
-			$msg      = $data['error']['message'] ?? __( 'Unknown Google API error.', 'directorist-listing-import' );
+			$msg      = $data['error']['message'] ?? __( 'Unknown Google API error.', 'directorist-listing-importer' );
 			$code_str = $data['error']['code'] ?? '';
 			/* translators: 1: Error code, 2: Error message */
-			$error = \sprintf( __( 'Google API error %1$s: %2$s', 'directorist-listing-import' ), $code_str, $msg );
+			$error = \sprintf( __( 'Google API error %1$s: %2$s', 'directorist-listing-importer' ), $code_str, $msg );
 			return [ 'places' => [], 'error' => $error, 'next_page_token' => '' ];
 		}
 
 		if ( 200 !== (int) $code ) {
 			/* translators: %s: HTTP status code */
-			$error = \sprintf( __( 'Unexpected HTTP status: %s', 'directorist-listing-import' ), $code );
+			$error = \sprintf( __( 'Unexpected HTTP status: %s', 'directorist-listing-importer' ), $code );
 			return [ 'places' => [], 'error' => $error, 'next_page_token' => '' ];
 		}
 

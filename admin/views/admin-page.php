@@ -94,25 +94,25 @@ $notice_map = [
         <?php if ( $active_tab === 'feeds' ) : ?>
 
             <div class="dli-card dli-connected-sources">
-                <h2><?php esc_html_e( 'Connected Sources', 'directorist-listing-import' ); ?></h2>
+                <h2><?php esc_html_e( 'Connected Sources', 'directorist-listing-importer' ); ?></h2>
 
                 <?php if ( empty( $feeds ) ) : ?>
                     <div class="dli-empty-state">
-                        <h3><?php esc_html_e( 'No sources added', 'directorist-listing-import' ); ?></h3>
-                        <p><?php esc_html_e( 'Add a listing source to preview and import listings.', 'directorist-listing-import' ); ?></p>
+                        <h3><?php esc_html_e( 'No sources added', 'directorist-listing-importer' ); ?></h3>
+                        <p><?php esc_html_e( 'Add a listing source to preview and import listings.', 'directorist-listing-importer' ); ?></p>
                     </div>
                 <?php else : ?>
                     <table class="wp-list-table widefat fixed striped dli-table">
                         <thead>
                             <tr>
-                                <th><?php esc_html_e( 'Name', 'directorist-listing-import' ); ?></th>
-                                <th><?php esc_html_e( 'Source', 'directorist-listing-import' ); ?></th>
-                                <th><?php esc_html_e( 'Directory', 'directorist-listing-import' ); ?></th>
-                                <th><?php esc_html_e( 'Category', 'directorist-listing-import' ); ?></th>
-                                <th><?php esc_html_e( 'Mode', 'directorist-listing-import' ); ?></th>
-                                <th><?php esc_html_e( 'Last Run', 'directorist-listing-import' ); ?></th>
-                                <th><?php esc_html_e( 'Status', 'directorist-listing-import' ); ?></th>
-                                <th><?php esc_html_e( 'Actions', 'directorist-listing-import' ); ?></th>
+                                <th><?php esc_html_e( 'Name', 'directorist-listing-importer' ); ?></th>
+                                <th><?php esc_html_e( 'Source', 'directorist-listing-importer' ); ?></th>
+                                <th><?php esc_html_e( 'Directory', 'directorist-listing-importer' ); ?></th>
+                                <th><?php esc_html_e( 'Category', 'directorist-listing-importer' ); ?></th>
+                                <th><?php esc_html_e( 'Mode', 'directorist-listing-importer' ); ?></th>
+                                <th><?php esc_html_e( 'Last Run', 'directorist-listing-importer' ); ?></th>
+                                <th><?php esc_html_e( 'Status', 'directorist-listing-importer' ); ?></th>
+                                <th><?php esc_html_e( 'Actions', 'directorist-listing-importer' ); ?></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -140,7 +140,7 @@ $notice_map = [
                                 <td><?php echo esc_html( $cat_name ); ?></td>
                                 <td>
                                     <?php if ( ( $feed['sync_mode'] ?? 'sync' ) === 'one_time' ) : ?>
-                                        <?php esc_html_e( 'One-time', 'directorist-listing-import' ); ?>
+                                        <?php esc_html_e( 'One-time', 'directorist-listing-importer' ); ?>
                                     <?php else : ?>
                                         <?php echo esc_html( ucfirst( $feed['interval'] ) ); ?>
                                     <?php endif; ?>
@@ -153,13 +153,13 @@ $notice_map = [
                                 </td>
                                 <td class="dli-actions">
                                     <a class="button button-small" href="<?php echo esc_url( add_query_arg( [ 'page' => DLI_PAGE_SLUG, 'tab' => 'rss', 'dli_edit_feed' => $feed['id'] ], admin_url( 'edit.php?post_type=at_biz_dir' ) ) ); ?>">
-                                        <?php esc_html_e( 'Edit', 'directorist-listing-import' ); ?>
+                                        <?php esc_html_e( 'Edit', 'directorist-listing-importer' ); ?>
                                     </a>
                                     <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline">
                                         <input type="hidden" name="action"  value="dli_run_feed_now">
                                         <input type="hidden" name="feed_id" value="<?php echo esc_attr( $feed['id'] ); ?>">
                                         <?php wp_nonce_field( 'dli_run_now' ); ?>
-                                        <button type="submit" class="button button-small"><?php esc_html_e( 'Run', 'directorist-listing-import' ); ?></button>
+                                        <button type="submit" class="button button-small"><?php esc_html_e( 'Run', 'directorist-listing-importer' ); ?></button>
                                     </form>
                                     <?php if ( ( $feed['sync_mode'] ?? 'sync' ) !== 'one_time' ) : ?>
                                         <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline">
@@ -167,7 +167,7 @@ $notice_map = [
                                             <input type="hidden" name="feed_id" value="<?php echo esc_attr( $feed['id'] ); ?>">
                                             <?php wp_nonce_field( 'dli_toggle_feed' ); ?>
                                             <button type="submit" class="button button-small">
-                                                <?php echo ( $feed['status'] ?? 'active' ) === 'active' ? esc_html__( 'Pause', 'directorist-listing-import' ) : esc_html__( 'Resume', 'directorist-listing-import' ); ?>
+                                                <?php echo ( $feed['status'] ?? 'active' ) === 'active' ? esc_html__( 'Pause', 'directorist-listing-importer' ) : esc_html__( 'Resume', 'directorist-listing-importer' ); ?>
                                             </button>
                                         </form>
                                     <?php endif; ?>
@@ -176,7 +176,7 @@ $notice_map = [
                                         <input type="hidden" name="action"  value="dli_delete_feed">
                                         <input type="hidden" name="feed_id" value="<?php echo esc_attr( $feed['id'] ); ?>">
                                         <?php wp_nonce_field( 'dli_delete_feed' ); ?>
-                                        <button type="submit" class="button button-small button-link-delete"><?php esc_html_e( 'Delete', 'directorist-listing-import' ); ?></button>
+                                        <button type="submit" class="button button-small button-link-delete"><?php esc_html_e( 'Delete', 'directorist-listing-importer' ); ?></button>
                                     </form>
                                 </td>
                             </tr>
@@ -187,7 +187,7 @@ $notice_map = [
             </div>
 
             <details class="dli-card dli-manual-source" open>
-                <summary><?php echo $editing_feed ? esc_html__( 'Edit Source', 'directorist-listing-import' ) : esc_html__( 'Add Listing Source', 'directorist-listing-import' ); ?></summary>
+                <summary><?php echo $editing_feed ? esc_html__( 'Edit Source', 'directorist-listing-importer' ) : esc_html__( 'Add Listing Source', 'directorist-listing-importer' ); ?></summary>
                 <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
                     <input type="hidden" name="action" value="<?php echo esc_attr( $editing_feed ? 'dli_save_feed' : 'dli_preview_feed' ); ?>">
                     <?php if ( $editing_feed ) : ?>
@@ -200,32 +200,32 @@ $notice_map = [
                     <table class="form-table">
                         <?php if ( ! $editing_feed ) : ?>
                         <tr>
-                            <th><label for="sync_mode"><?php esc_html_e( 'Import Mode', 'directorist-listing-import' ); ?></label></th>
+                            <th><label for="sync_mode"><?php esc_html_e( 'Import Mode', 'directorist-listing-importer' ); ?></label></th>
                             <td>
                                 <select name="sync_mode" id="sync_mode">
-                                    <option value="one_time" selected><?php esc_html_e( 'Import once', 'directorist-listing-import' ); ?></option>
-                                    <option value="sync"><?php esc_html_e( 'Keep this source in sync', 'directorist-listing-import' ); ?></option>
+                                    <option value="one_time" selected><?php esc_html_e( 'Import once', 'directorist-listing-importer' ); ?></option>
+                                    <option value="sync"><?php esc_html_e( 'Keep this source in sync', 'directorist-listing-importer' ); ?></option>
                                 </select>
                             </td>
                         </tr>
                         <?php endif; ?>
                         <tr>
-                            <th><label for="feed_url"><?php esc_html_e( 'Source URL', 'directorist-listing-import' ); ?></label></th>
+                            <th><label for="feed_url"><?php esc_html_e( 'Source URL', 'directorist-listing-importer' ); ?></label></th>
                             <td>
                                 <input type="url" name="feed_url" id="feed_url" class="large-text"
                                        value="<?php echo esc_attr( $editing_feed['source_url'] ?? ( $editing_feed['url'] ?? '' ) ); ?>"
                                        placeholder="https://newyork.craigslist.org/search/rea" required>
                                 <p class="description">
-                                    <?php esc_html_e( 'Paste a source page or direct RSS/Atom feed.', 'directorist-listing-import' ); ?>
+                                    <?php esc_html_e( 'Paste a source page or direct RSS/Atom feed.', 'directorist-listing-importer' ); ?>
                                 </p>
                             </td>
                         </tr>
                         <?php if ( ! is_wp_error( $directory_types ) && ! empty( $directory_types ) ) : ?>
                         <tr>
-                            <th><label for="directory_type"><?php esc_html_e( 'Directory Type', 'directorist-listing-import' ); ?></label></th>
+                            <th><label for="directory_type"><?php esc_html_e( 'Directory Type', 'directorist-listing-importer' ); ?></label></th>
                             <td>
                                 <select name="directory_type" id="directory_type">
-                                    <option value="0"><?php esc_html_e( '— Default —', 'directorist-listing-import' ); ?></option>
+                                    <option value="0"><?php esc_html_e( '— Default —', 'directorist-listing-importer' ); ?></option>
                                     <?php foreach ( $directory_types as $directory_type ) : ?>
                                         <option value="<?php echo esc_attr( $directory_type->term_id ); ?>" <?php selected( absint( $editing_feed['directory_type'] ?? 0 ), $directory_type->term_id ); ?>>
                                             <?php echo esc_html( $directory_type->name ); ?>
@@ -236,10 +236,10 @@ $notice_map = [
                         </tr>
                         <?php endif; ?>
                         <tr>
-                            <th><label for="feed_category"><?php esc_html_e( 'Directorist Category', 'directorist-listing-import' ); ?></label></th>
+                            <th><label for="feed_category"><?php esc_html_e( 'Directorist Category', 'directorist-listing-importer' ); ?></label></th>
                             <td>
                                 <select name="feed_category" id="feed_category">
-                                    <option value="0"><?php esc_html_e( '— Uncategorised —', 'directorist-listing-import' ); ?></option>
+                                    <option value="0"><?php esc_html_e( '— Uncategorised —', 'directorist-listing-importer' ); ?></option>
                                     <?php if ( ! is_wp_error( $dir_categories ) ) :
                                         foreach ( $dir_categories as $cat ) : ?>
                                             <option value="<?php echo esc_attr( $cat->term_id ); ?>" <?php selected( absint( $editing_feed['category'] ?? 0 ), $cat->term_id ); ?>>
@@ -251,7 +251,7 @@ $notice_map = [
                             </td>
                         </tr>
                         <tr class="dli-sync-field">
-                            <th><label for="feed_name"><?php esc_html_e( 'Source Name', 'directorist-listing-import' ); ?></label></th>
+                            <th><label for="feed_name"><?php esc_html_e( 'Source Name', 'directorist-listing-importer' ); ?></label></th>
                             <td>
                                 <input type="text" name="feed_name" id="feed_name" class="regular-text"
                                        value="<?php echo esc_attr( $editing_feed['name'] ?? '' ); ?>"
@@ -259,13 +259,13 @@ $notice_map = [
                             </td>
                         </tr>
                         <tr class="dli-sync-field">
-                            <th><label for="feed_interval"><?php esc_html_e( 'Sync Interval', 'directorist-listing-import' ); ?></label></th>
+                            <th><label for="feed_interval"><?php esc_html_e( 'Sync Interval', 'directorist-listing-importer' ); ?></label></th>
                             <td>
                                 <select name="feed_interval" id="feed_interval">
                                     <?php $selected_interval = $editing_feed['interval'] ?? 'daily'; ?>
-                                    <option value="hourly" <?php selected( $selected_interval, 'hourly' ); ?>><?php esc_html_e( 'Hourly', 'directorist-listing-import' ); ?></option>
-                                    <option value="twicedaily" <?php selected( $selected_interval, 'twicedaily' ); ?>><?php esc_html_e( 'Twice Daily', 'directorist-listing-import' ); ?></option>
-                                    <option value="daily" <?php selected( $selected_interval, 'daily' ); ?>><?php esc_html_e( 'Daily', 'directorist-listing-import' ); ?></option>
+                                    <option value="hourly" <?php selected( $selected_interval, 'hourly' ); ?>><?php esc_html_e( 'Hourly', 'directorist-listing-importer' ); ?></option>
+                                    <option value="twicedaily" <?php selected( $selected_interval, 'twicedaily' ); ?>><?php esc_html_e( 'Twice Daily', 'directorist-listing-importer' ); ?></option>
+                                    <option value="daily" <?php selected( $selected_interval, 'daily' ); ?>><?php esc_html_e( 'Daily', 'directorist-listing-importer' ); ?></option>
                                 </select>
                             </td>
                         </tr>
@@ -273,11 +273,11 @@ $notice_map = [
 
                     <p class="submit">
                         <button type="submit" class="button button-primary">
-                            <?php echo $editing_feed ? esc_html__( 'Save Source', 'directorist-listing-import' ) : esc_html__( 'Preview Source', 'directorist-listing-import' ); ?>
+                            <?php echo $editing_feed ? esc_html__( 'Save Source', 'directorist-listing-importer' ) : esc_html__( 'Preview Source', 'directorist-listing-importer' ); ?>
                         </button>
                         <?php if ( $editing_feed ) : ?>
                             <a class="button" href="<?php echo esc_url( add_query_arg( [ 'page' => DLI_PAGE_SLUG, 'tab' => 'rss' ], admin_url( 'edit.php?post_type=at_biz_dir' ) ) ); ?>">
-                                <?php esc_html_e( 'Cancel', 'directorist-listing-import' ); ?>
+                                <?php esc_html_e( 'Cancel', 'directorist-listing-importer' ); ?>
                             </a>
                         <?php endif; ?>
                     </p>
@@ -289,20 +289,20 @@ $notice_map = [
                 $items = $preview_results['items'] ?? [];
             ?>
                 <div class="dli-card dli-preview-card">
-                    <h2><?php esc_html_e( 'Source Preview', 'directorist-listing-import' ); ?></h2>
+                    <h2><?php esc_html_e( 'Source Preview', 'directorist-listing-importer' ); ?></h2>
                     <div class="dli-quality-summary">
-                        <strong><?php echo esc_html( sprintf( __( 'Quality score: %d/100', 'directorist-listing-import' ), absint( $quality['score'] ?? 0 ) ) ); ?></strong>
-                        <span><?php echo esc_html( sprintf( __( '%d sample listings checked', 'directorist-listing-import' ), absint( $quality['total'] ?? 0 ) ) ); ?></span>
+                        <strong><?php echo esc_html( sprintf( __( 'Quality score: %d/100', 'directorist-listing-importer' ), absint( $quality['score'] ?? 0 ) ) ); ?></strong>
+                        <span><?php echo esc_html( sprintf( __( '%d sample listings checked', 'directorist-listing-importer' ), absint( $quality['total'] ?? 0 ) ) ); ?></span>
                     </div>
                     <table class="widefat fixed striped dli-table dli-preview-table">
                         <thead>
                             <tr>
-                                <th><?php esc_html_e( 'Title', 'directorist-listing-import' ); ?></th>
-                                <th><?php esc_html_e( 'Address', 'directorist-listing-import' ); ?></th>
-                                <th><?php esc_html_e( 'Phone', 'directorist-listing-import' ); ?></th>
-                                <th><?php esc_html_e( 'Email', 'directorist-listing-import' ); ?></th>
-                                <th><?php esc_html_e( 'Website', 'directorist-listing-import' ); ?></th>
-                                <th><?php esc_html_e( 'Description', 'directorist-listing-import' ); ?></th>
+                                <th><?php esc_html_e( 'Title', 'directorist-listing-importer' ); ?></th>
+                                <th><?php esc_html_e( 'Address', 'directorist-listing-importer' ); ?></th>
+                                <th><?php esc_html_e( 'Phone', 'directorist-listing-importer' ); ?></th>
+                                <th><?php esc_html_e( 'Email', 'directorist-listing-importer' ); ?></th>
+                                <th><?php esc_html_e( 'Website', 'directorist-listing-importer' ); ?></th>
+                                <th><?php esc_html_e( 'Description', 'directorist-listing-importer' ); ?></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -312,7 +312,7 @@ $notice_map = [
                                     <td><?php echo esc_html( $item['address'] ?: '—' ); ?></td>
                                     <td><?php echo esc_html( $item['phone'] ?: '—' ); ?></td>
                                     <td><?php echo esc_html( $item['email'] ?: '—' ); ?></td>
-                                    <td><?php echo $item['website'] ? '<a href="' . esc_url( $item['website'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open', 'directorist-listing-import' ) . '</a>' : '—'; ?></td>
+                                    <td><?php echo $item['website'] ? '<a href="' . esc_url( $item['website'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open', 'directorist-listing-importer' ) . '</a>' : '—'; ?></td>
                                     <td><?php echo esc_html( $item['description'] ? wp_trim_words( $item['description'], 10 ) : '—' ); ?></td>
                                 </tr>
                             <?php endforeach; ?>
@@ -327,7 +327,7 @@ $notice_map = [
                         <input type="hidden" name="feed_interval" value="<?php echo esc_attr( $preview_results['interval'] ?? 'daily' ); ?>">
                         <input type="hidden" name="sync_mode" value="<?php echo esc_attr( $preview_results['sync_mode'] ?? 'one_time' ); ?>">
                         <?php wp_nonce_field( 'dli_add_feed' ); ?>
-                        <p class="submit"><button type="submit" class="button button-primary"><?php esc_html_e( 'Confirm Import', 'directorist-listing-import' ); ?></button></p>
+                        <p class="submit"><button type="submit" class="button button-primary"><?php esc_html_e( 'Confirm Import', 'directorist-listing-importer' ); ?></button></p>
                     </form>
                 </div>
             <?php endif; ?>
@@ -339,29 +339,29 @@ $notice_map = [
 
             <div class="dli-card">
                 <h2>
-                    <?php esc_html_e( 'Import History', 'directorist-listing-import' ); ?>
+                    <?php esc_html_e( 'Import History', 'directorist-listing-importer' ); ?>
                     <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline;float:right">
                         <input type="hidden" name="action" value="dli_clear_logs">
                         <?php wp_nonce_field( 'dli_clear_logs' ); ?>
                         <button type="submit" class="button button-small"
                                 onclick="return confirm('Clear all logs?')">
-                            <?php esc_html_e( 'Clear Logs', 'directorist-listing-import' ); ?>
+                            <?php esc_html_e( 'Clear Logs', 'directorist-listing-importer' ); ?>
                         </button>
                     </form>
                 </h2>
 
                 <?php if ( empty( $logs ) ) : ?>
-                    <p class="dli-empty"><?php esc_html_e( 'No import logs yet.', 'directorist-listing-import' ); ?></p>
+                    <p class="dli-empty"><?php esc_html_e( 'No import logs yet.', 'directorist-listing-importer' ); ?></p>
                 <?php else : ?>
                     <table class="wp-list-table widefat fixed striped dli-table">
                         <thead>
                             <tr>
-                                <th><?php esc_html_e( 'Time', 'directorist-listing-import' ); ?></th>
-                                <th><?php esc_html_e( 'Feed', 'directorist-listing-import' ); ?></th>
-                                <th><?php esc_html_e( 'Imported', 'directorist-listing-import' ); ?></th>
-                                <th><?php esc_html_e( 'Skipped', 'directorist-listing-import' ); ?></th>
-                                <th><?php esc_html_e( 'Errors', 'directorist-listing-import' ); ?></th>
-                                <th><?php esc_html_e( 'Note', 'directorist-listing-import' ); ?></th>
+                                <th><?php esc_html_e( 'Time', 'directorist-listing-importer' ); ?></th>
+                                <th><?php esc_html_e( 'Feed', 'directorist-listing-importer' ); ?></th>
+                                <th><?php esc_html_e( 'Imported', 'directorist-listing-importer' ); ?></th>
+                                <th><?php esc_html_e( 'Skipped', 'directorist-listing-importer' ); ?></th>
+                                <th><?php esc_html_e( 'Errors', 'directorist-listing-importer' ); ?></th>
+                                <th><?php esc_html_e( 'Note', 'directorist-listing-importer' ); ?></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -388,39 +388,39 @@ $notice_map = [
         <?php if ( $active_tab === 'settings' ) : ?>
 
             <div class="dli-card">
-                <h2><?php esc_html_e( 'Global Settings', 'directorist-listing-import' ); ?></h2>
+                <h2><?php esc_html_e( 'Global Settings', 'directorist-listing-importer' ); ?></h2>
                 <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
                     <input type="hidden" name="action" value="dli_save_settings">
                     <?php wp_nonce_field( 'dli_save_settings' ); ?>
 
                     <table class="form-table">
                         <tr>
-                            <th><label for="default_status"><?php esc_html_e( 'Default Listing Status', 'directorist-listing-import' ); ?></label></th>
+                            <th><label for="default_status"><?php esc_html_e( 'Default Listing Status', 'directorist-listing-importer' ); ?></label></th>
                             <td>
                                 <select name="default_status" id="default_status">
                                     <option value="pending" <?php selected( $settings['default_status'] ?? 'pending', 'pending' ); ?>>
-                                        <?php esc_html_e( 'Pending Review (Recommended)', 'directorist-listing-import' ); ?>
+                                        <?php esc_html_e( 'Pending Review (Recommended)', 'directorist-listing-importer' ); ?>
                                     </option>
                                     <option value="publish" <?php selected( $settings['default_status'] ?? '', 'publish' ); ?>>
-                                        <?php esc_html_e( 'Published Immediately', 'directorist-listing-import' ); ?>
+                                        <?php esc_html_e( 'Published Immediately', 'directorist-listing-importer' ); ?>
                                     </option>
                                 </select>
                             </td>
                         </tr>
                         <tr>
-                            <th><label for="batch_size"><?php esc_html_e( 'Batch Size per Run', 'directorist-listing-import' ); ?></label></th>
+                            <th><label for="batch_size"><?php esc_html_e( 'Batch Size per Run', 'directorist-listing-importer' ); ?></label></th>
                             <td>
                                 <input type="number" name="batch_size" id="batch_size"
                                        value="<?php echo esc_attr( $settings['batch_size'] ?? 25 ); ?>"
                                        min="1" max="100" style="width:80px">
-                                <p class="description"><?php esc_html_e( 'Max listings per feed per run.', 'directorist-listing-import' ); ?></p>
+                                <p class="description"><?php esc_html_e( 'Max listings per feed per run.', 'directorist-listing-importer' ); ?></p>
                             </td>
                         </tr>
                     </table>
 
                     <p class="submit">
                         <button type="submit" class="button button-primary">
-                            <?php esc_html_e( 'Save Settings', 'directorist-listing-import' ); ?>
+                            <?php esc_html_e( 'Save Settings', 'directorist-listing-importer' ); ?>
                         </button>
                     </p>
                 </form>

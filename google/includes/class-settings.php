@@ -87,7 +87,7 @@ class Settings {
 	 */
 	public function handle_save(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Unauthorized.', 'directorist-listing-import' ) );
+			wp_die( esc_html__( 'Unauthorized.', 'directorist-listing-importer' ) );
 		}
 
 		check_admin_referer( 'dlig_save_google_settings_action', 'dgbi_settings_nonce' );
@@ -125,7 +125,7 @@ class Settings {
 	 */
 	public function handle_remove(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Unauthorized.', 'directorist-listing-import' ) );
+			wp_die( esc_html__( 'Unauthorized.', 'directorist-listing-importer' ) );
 		}
 
 		check_admin_referer( 'dlig_remove_google_api_key_action', 'dgbi_remove_nonce' );
@@ -156,14 +156,14 @@ class Settings {
 				<tr>
 					<td colspan="2">
 						<p class="description">
-							<?php esc_html_e( 'These defaults are preselected on the Import tab and can be changed before each import.', 'directorist-listing-import' ); ?>
+							<?php esc_html_e( 'These defaults are preselected on the Import tab and can be changed before each import.', 'directorist-listing-importer' ); ?>
 						</p>
 					</td>
 				</tr>
 
 				<tr>
 					<th scope="row">
-						<label for="dgbi_api_key"><?php esc_html_e( 'Google Places API Key', 'directorist-listing-import' ); ?></label>
+						<label for="dgbi_api_key"><?php esc_html_e( 'Google Places API Key', 'directorist-listing-importer' ); ?></label>
 					</th>
 					<td>
 						<input
@@ -173,25 +173,25 @@ class Settings {
 							class="regular-text"
 							autocomplete="new-password"
 							value="<?php echo $api_key_stored ? esc_attr( '••••••••••••••••••••' ) : ''; ?>"
-							placeholder="<?php esc_attr_e( 'Enter your Google Places API key', 'directorist-listing-import' ); ?>"
+							placeholder="<?php esc_attr_e( 'Enter your Google Places API key', 'directorist-listing-importer' ); ?>"
 						>
 						<?php if ( $api_key_stored ) : ?>
 							<p class="description dli-key-connected">
 								<span aria-hidden="true">✓</span>
-								<?php esc_html_e( 'Key connected. Enter a new key to replace it.', 'directorist-listing-import' ); ?>
+								<?php esc_html_e( 'Key connected. Enter a new key to replace it.', 'directorist-listing-importer' ); ?>
 							</p>
 							<button
 								type="submit"
 								form="dgbi-remove-api-key-form"
 								class="button button-link-delete dgbi-remove-key-button"
-								onclick="return confirm('<?php echo esc_js( __( 'Remove the stored API key? Imports will stop working until a new key is added.', 'directorist-listing-import' ) ); ?>')"
-							><?php esc_html_e( 'Remove API Key', 'directorist-listing-import' ); ?></button>
+								onclick="return confirm('<?php echo esc_js( __( 'Remove the stored API key? Imports will stop working until a new key is added.', 'directorist-listing-importer' ) ); ?>')"
+							><?php esc_html_e( 'Remove API Key', 'directorist-listing-importer' ); ?></button>
 						<?php else : ?>
 							<p class="description">
 								<?php
 								printf(
 									/* translators: %s: Google Cloud Console URL */
-									esc_html__( 'Get a key from %s and enable Places API.', 'directorist-listing-import' ),
+									esc_html__( 'Get a key from %s and enable Places API.', 'directorist-listing-importer' ),
 									'<a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud Console</a>'
 								);
 								?>
@@ -202,13 +202,13 @@ class Settings {
 
 				<tr>
 					<th scope="row">
-						<label for="dgbi_default_status"><?php esc_html_e( 'Default Listing Status', 'directorist-listing-import' ); ?></label>
+						<label for="dgbi_default_status"><?php esc_html_e( 'Default Listing Status', 'directorist-listing-importer' ); ?></label>
 					</th>
 					<td>
 						<select id="dgbi_default_status" name="dgbi_default_status">
 							<?php
 							$current = $this->get_default_status();
-							foreach ( [ 'draft' => __( 'Draft', 'directorist-listing-import' ), 'pending' => __( 'Pending Review', 'directorist-listing-import' ), 'publish' => __( 'Published', 'directorist-listing-import' ) ] as $val => $label ) {
+							foreach ( [ 'draft' => __( 'Draft', 'directorist-listing-importer' ), 'pending' => __( 'Pending Review', 'directorist-listing-importer' ), 'publish' => __( 'Published', 'directorist-listing-importer' ) ] as $val => $label ) {
 								printf(
 									'<option value="%s" %s>%s</option>',
 									esc_attr( $val ),
@@ -223,7 +223,7 @@ class Settings {
 
 				<tr>
 					<th scope="row">
-						<label for="dgbi_max_results"><?php esc_html_e( 'Max Results per Import', 'directorist-listing-import' ); ?></label>
+						<label for="dgbi_max_results"><?php esc_html_e( 'Max Results per Import', 'directorist-listing-importer' ); ?></label>
 					</th>
 					<td>
 						<input
@@ -240,7 +240,7 @@ class Settings {
 
 			</table>
 
-			<?php submit_button( __( 'Save Settings', 'directorist-listing-import' ) ); ?>
+			<?php submit_button( __( 'Save Settings', 'directorist-listing-importer' ) ); ?>
 		</form>
 		<?php if ( $api_key_stored ) : ?>
 			<form id="dgbi-remove-api-key-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
